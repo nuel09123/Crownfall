@@ -1,6 +1,8 @@
 # Crownfall
 Chess Game I Made With GPT Astra 6.3 + Three.js
 
+**[Play Crownfall in your browser](https://nuel09123.github.io/Crownfall/)**
+
 ![Crownfall title screen with the Vanguard](docs/forge-1440.jpg)
 
 Play timed chess against three computer opponents or a friend on the same device. Three.js brings each capture to life with a close-up of the duel. The chess rules use chess.js.
