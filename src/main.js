@@ -1,3 +1,4 @@
+import { privacy, privacyAvailable, track } from './analytics'
 import * as T from 'three'
 import { Chess } from 'chess.js'
 import { loadVanguard } from './army'
@@ -335,6 +336,7 @@ function settings() {
         )
         .join('') +
       '<p class="note">Quick moves shorten animations and skip battle scenes. Settings are saved on this device.</p>' +
+      (privacyAvailable() ? act('privacy', 'Analytics preferences', 'option') : '') +
       (import.meta.env.PROD && !window.offlineBoards
         ? '<a class="download" href="./Crownfall.html" download>Download offline game (.html)</a>'
         : '') +
@@ -606,6 +608,13 @@ async function start() {
   resize()
   syncTable()
   hud()
+  track('match_start', {
+    arena: arenas[data.arena],
+    board_skin: themes[data.skin][0],
+    piece_set: armies[Number(data.army)],
+    match_mode: local ? 'local' : 'computer',
+    minutes_per_side: data.time,
+  })
   sound('start')
   // Give the player the full time control, even when compiling shaders or
   // decoding a new board takes longer than a frame on this device.
@@ -782,6 +791,7 @@ function end(winner, reason) {
   stopAI()
   clearModal()
   over = { winner, reason }
+  track('match_end', { result: reason, winning_side: winner || 'draw', plies: game.history().length })
   hud()
   mark()
   if (winner && !local && winner === human) {
@@ -898,6 +908,9 @@ function action(id) {
       save()
       unlock(data.mute ? 0 : data.volume)
       refreshHeader()
+      break
+    case 'privacy':
+      privacy()
       break
     case 'settings':
       settings()
